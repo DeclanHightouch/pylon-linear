@@ -37,7 +37,7 @@ export default async function handler(req, res) {
   if (!m) return res.status(400).json({ error: 'bad_id' });
 
   const allowedTeams = (process.env.ALLOWED_TEAM_KEYS || 'CS').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean);
-  if (!allowedTeams.includes(m[1])) return res.status(404).json({ error: 'not_found' });
+  if (!allowedTeams.includes('*') && !allowedTeams.includes(m[1])) return res.status(404).json({ error: 'not_found' });
 
   if (!process.env.LINEAR_API_KEY) return res.status(500).json({ error: 'server_not_configured' });
 
